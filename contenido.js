@@ -23,7 +23,7 @@ window.CONTENIDO = {
   ],
   "contacto": {
     "telefono": "954 63 09 91",
-    "whatsapp": "611 463 341",
+    "whatsapp": "",
     "direccion": "Calle Puerto del Escudo, 5 · Sevilla",
     "mapaBusqueda": "Calle Puerto del Escudo 5, Sevilla",
     "mapaEnlace": "https://maps.app.goo.gl/TV2ZFKSw6NZVCc8BA"
