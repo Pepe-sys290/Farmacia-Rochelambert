@@ -10,8 +10,16 @@ window.CONTENIDO = {
     "texto": "Un equipo cercano que te conoce por tu nombre. Salud, belleza y bienestar con el trato de siempre y el consejo profesional que necesitas."
   },
   "carrusel": [
-    { "img": "images/equipo.webp", "alt": "El equipo de Farmacia Rochelambert con sus batas rosas", "pos": "centro" },
-    { "img": "images/equipo2.webp", "alt": "El equipo de Farmacia Rochelambert en la farmacia", "pos": "arriba" }
+    {
+      "img": "images/equipo.webp",
+      "alt": "El equipo de Farmacia Rochelambert con sus batas rosas",
+      "pos": "centro"
+    },
+    {
+      "img": "images/equipo2.webp",
+      "alt": "El equipo de Farmacia Rochelambert en la farmacia",
+      "pos": "arriba"
+    }
   ],
   "contacto": {
     "telefono": "954 63 09 91",
@@ -25,17 +33,17 @@ window.CONTENIDO = {
     {
       "icono": "🥗",
       "titulo": "Nutricionista",
-      "texto": "Asesoramiento nutricional personalizado para conseguir tus objetivos de forma saludable."
+      "texto": "Asesoramiento nutricional personalizado para conseguir tus objetivos de forma saludable.\n\nPide tu cita"
     },
     {
       "icono": "💇‍♀️",
       "titulo": "Especialista capilar",
-      "texto": "Estudio de tu cuero cabelludo y tratamientos adaptados para cuidar y fortalecer tu cabello."
+      "texto": "Estudio de tu cuero cabelludo y tratamientos adaptados para cuidar y fortalecer tu cabello.\n\nPide tu cita"
     },
     {
       "icono": "🩺",
       "titulo": "Toma de tensión",
-      "texto": "Control de tu tensión arterial de forma rápida, sin cita y con consejo profesional."
+      "texto": "Control de tu tensión arterial de forma rápida, sin cita y con consejo profesional.\n"
     },
     {
       "icono": "🩸",
@@ -50,7 +58,7 @@ window.CONTENIDO = {
     {
       "icono": "💊",
       "titulo": "Sistema personalizado de dosificación",
-      "texto": "Te preparamos tu medicación organizada por días y tomas para que no se te olvide nada."
+      "texto": "Te preparamos tu medicación organizada por días y tomas para que no se te olvide nada.\n\nPide tu cita"
     }
   ],
   "productos": [
