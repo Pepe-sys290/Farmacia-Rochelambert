@@ -13,6 +13,8 @@
 </head>
 <body>
 
+<div class="aviso" id="aviso" hidden></div>
+
 <header>
   <div class="wrap nav">
     <a href="#inicio" class="brand">
@@ -21,8 +23,9 @@
     </a>
     <nav id="menu">
       <ul>
+        <li id="navPromos" hidden><a href="#promociones">Promociones</a></li>
         <li><a href="#servicios">Servicios</a></li>
-        <li><a href="#productos">Destacados</a></li>
+        <li id="navProductos"><a href="#productos">Destacados</a></li>
         <li><a href="#equipo">Nosotras</a></li>
         <li><a href="#contacto">Horario y ubicación</a></li>
       </ul>
@@ -37,18 +40,28 @@
   <div class="wrap">
     <div>
       <span class="tag">🌿 Más de 40 años en el barrio</span>
-      <h1>Somos una farmacia <em>real</em> para gente <em>real</em></h1>
-      <p class="script">Cuidamos de tu salud</p>
-      <p class="lead">Un equipo cercano que te conoce por tu nombre. Salud, belleza y bienestar con el trato de siempre y el consejo profesional que necesitas.</p>
+      <h1 id="eslogan"></h1>
+      <p class="script" id="frase"></p>
+      <p class="lead" id="textoPortada"></p>
       <div class="actions">
         <a href="#servicios" class="btn btn-pink">Ver servicios</a>
-        <a href="tel:+34954630991" class="btn btn-line">📞 Llámanos · 954 63 09 91</a>
+        <a href="#" id="btnLlamar" class="btn btn-line"></a>
       </div>
     </div>
     <div class="hero-img">
       <img src="images/equipo.webp" alt="El equipo de Farmacia Rochelambert con sus batas rosas">
       <div class="badge"><strong>+40</strong><span>años cuidando<br>de nuestro barrio</span></div>
     </div>
+  </div>
+</section>
+
+<section id="promociones" hidden class="promos-sec">
+  <div class="wrap">
+    <div class="title">
+      <div class="script">No te lo pierdas</div>
+      <h2>Promociones</h2>
+    </div>
+    <div class="promos" id="promoList"></div>
   </div>
 </section>
 
@@ -59,14 +72,7 @@
       <h2>Nuestros servicios</h2>
       <p>Más que una farmacia: un punto de salud cerca de casa.</p>
     </div>
-    <div class="grid">
-      <article class="service"><div class="ico">🥗</div><h3>Nutricionista</h3><p>Asesoramiento nutricional personalizado para conseguir tus objetivos de forma saludable.</p></article>
-      <article class="service"><div class="ico">💇‍♀️</div><h3>Especialista capilar</h3><p>Estudio de tu cuero cabelludo y tratamientos adaptados para cuidar y fortalecer tu cabello.</p></article>
-      <article class="service"><div class="ico">🩺</div><h3>Toma de tensión</h3><p>Control de tu tensión arterial de forma rápida, sin cita y con consejo profesional.</p></article>
-      <article class="service"><div class="ico">🩸</div><h3>Toma de glucosa</h3><p>Medición de glucosa en sangre para el seguimiento de tu salud y la prevención.</p></article>
-      <article class="service"><div class="ico">💬</div><h3>Consejo farmacéutico</h3><p>Resolvemos tus dudas sobre medicamentos, dolencias y cuidado diario. Siempre te escuchamos.</p></article>
-      <article class="service"><div class="ico">💊</div><h3>Sistema personalizado de dosificación</h3><p>Te preparamos tu medicación organizada por días y tomas para que no se te olvide nada.</p></article>
-    </div>
+    <div class="grid" id="serviceList"></div>
   </div>
 </section>
 
@@ -87,14 +93,9 @@
     <img src="images/interior.webp" alt="Interior de la farmacia con el cartel «Cuidamos de tu salud»">
     <div>
       <div class="script" style="color:var(--green);font-size:1.7rem">Quiénes somos</div>
-      <h2>Una farmacia de barrio, de las de toda la vida</h2>
-      <p>Desde hace más de 40 años acompañamos a las familias del barrio. Somos un equipo pequeño, cercano y comprometido, liderado por Araceli Palomar, que cree que cuidar de las personas empieza por escucharlas.</p>
-      <div class="team">
-        <div class="member"><strong>Araceli Palomar</strong><span>Farmacéutica · Titular</span></div>
-        <div class="member"><strong>Luisa</strong><span>Farmacéutica</span></div>
-        <div class="member"><strong>Vicky</strong><span>Farmacéutica</span></div>
-        <div class="member"><strong>Marta</strong><span>Técnico de farmacia</span></div>
-      </div>
+      <h2 id="nosotrasTitulo"></h2>
+      <p id="nosotrasTexto"></p>
+      <div class="team" id="teamList"></div>
     </div>
   </div>
 </section>
@@ -115,14 +116,13 @@
         <ul class="hours" id="hours"></ul>
         <p class="hours-note" id="hoursNote"></p>
         <span class="open" id="openNow"></span>
-        <p class="phone-line">📞 <a href="tel:+34954630991">954 63 09 91</a></p>
+        <p class="phone-line">📞 <a href="#" id="telContacto"></a></p>
       </div>
       <div class="box map">
-        <iframe title="Mapa de Farmacia Rochelambert" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-          src="https://www.google.com/maps?q=Calle+Puerto+del+Escudo+5,+Sevilla&output=embed"></iframe>
+        <iframe id="mapa" title="Mapa de Farmacia Rochelambert" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="about:blank"></iframe>
         <div class="bar">
-          <div><strong>Farmacia Rochelambert</strong><br><small style="color:var(--muted)">📍 Calle Puerto del Escudo, 5 · Sevilla</small></div>
-          <a class="btn btn-pink" href="https://maps.app.goo.gl/TV2ZFKSw6NZVCc8BA" target="_blank" rel="noopener">Abrir en Google Maps</a>
+          <div><strong>Farmacia Rochelambert</strong><br><small style="color:var(--muted)">📍 <span id="direccion"></span></small></div>
+          <a class="btn btn-pink" id="btnMapa" href="#" target="_blank" rel="noopener">Abrir en Google Maps</a>
         </div>
       </div>
     </div>
@@ -135,12 +135,14 @@
     <a href="#inicio" class="brand"><img src="images/logo.svg" alt="" style="background:#fff;border-radius:50%;padding:4px"><div><small style="color:#a7e09a">farmacia</small><span>rochelambert</span></div></a>
     <div class="script">Somos una farmacia real para gente real</div>
     <p>Cuidamos de tu salud · Más de 40 años contigo</p>
-    <p>📍 Calle Puerto del Escudo, 5 · Sevilla &nbsp;·&nbsp; 📞 <a href="tel:+34954630991" style="text-decoration:underline">954 63 09 91</a></p>
+    <p>📍 <span id="direccionPie"></span> &nbsp;·&nbsp; 📞 <a href="#" id="telPie" style="text-decoration:underline"></a></p>
     <p class="copy">© <span id="year"></span> Farmacia Rochelambert. Todos los derechos reservados.</p>
   </div>
 </footer>
 
-<script src="productos.js"></script>
+<a href="#" id="wa" class="wa" target="_blank" rel="noopener" hidden aria-label="Escríbenos por WhatsApp">💬 WhatsApp</a>
+
+<script src="contenido.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

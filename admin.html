@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Panel · Farmacia Rochelambert</title>
+<link rel="icon" href="images/logo.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#b8296f;--pink-dark:#8f1d56;--pink-soft:#fbe9f2;--green:#3e9a2e;--green-dark:#2c7420;--green-soft:#eaf5e6;--ink:#2a2230;--muted:#6d6475;--line:#eadde4}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Poppins',system-ui,sans-serif;background:#faf5f8;color:var(--ink);line-height:1.5}
+[hidden]{display:none!important}
+button{font-family:inherit;cursor:pointer}
+.btn{border:0;border-radius:999px;padding:10px 20px;font-weight:600;font-size:.9rem;background:var(--pink);color:#fff}
+.btn:hover{background:var(--pink-dark)}
+.btn.line{background:#fff;color:var(--green-dark);border:2px solid var(--green)}
+.btn.line:hover{background:var(--green);color:#fff}
+.btn.small{padding:6px 14px;font-size:.8rem}
+.btn.danger{background:#fff;color:#b3261e;border:2px solid #f0c4c0}
+.btn.danger:hover{background:#b3261e;color:#fff}
+.btn:disabled{opacity:.5;cursor:wait}
+input,textarea,select{width:100%;font:inherit;font-size:.92rem;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+input:focus,textarea:focus{outline:none;border-color:var(--pink)}
+textarea{min-height:76px;resize:vertical}
+label{display:block;font-size:.8rem;font-weight:600;color:var(--muted);margin:12px 0 4px}
+.hint{font-size:.8rem;color:var(--muted);margin-top:4px}
+
+/* Login */
+#login{min-height:100vh;display:grid;place-items:center;padding:20px}
+.card{background:#fff;border-radius:20px;padding:30px;box-shadow:0 10px 30px rgba(184,41,111,.12);max-width:520px;width:100%}
+.card h1{color:var(--pink);font-size:1.5rem;margin:10px 0 6px}
+.logo{width:56px;height:56px}
+.steps{margin:14px 0 4px 20px;font-size:.85rem;color:var(--muted)}
+.steps li{margin-bottom:5px}
+.err{background:#fdecea;color:#b3261e;border-radius:12px;padding:10px 14px;font-size:.88rem;margin-top:12px}
+
+/* App */
+.top{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:12px 20px;flex-wrap:wrap}
+.top .brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--pink);margin-right:auto}
+.top .brand img{width:36px;height:36px}
+.status{font-size:.82rem;color:var(--muted)}
+.status.ok{color:var(--green-dark);font-weight:600}
+.layout{display:grid;grid-template-columns:210px 1fr;gap:24px;max-width:1080px;margin:24px auto;padding:0 20px}
+.tabs{display:flex;flex-direction:column;gap:6px;position:sticky;top:90px;align-self:start}
+.tabs button{text-align:left;border:0;background:transparent;padding:11px 14px;border-radius:12px;font-weight:600;font-size:.92rem;color:var(--muted)}
+.tabs button:hover{background:#fff}
+.tabs button.on{background:var(--pink);color:#fff}
+.panel{background:#fff;border-radius:20px;padding:26px;box-shadow:0 4px 18px rgba(0,0,0,.05)}
+.panel h2{color:var(--pink);font-size:1.3rem;margin-bottom:4px}
+.panel>p.sub{color:var(--muted);font-size:.9rem;margin-bottom:10px}
+.item{border:1.5px solid var(--line);border-radius:16px;padding:16px;margin-top:16px;background:#fffdfe}
+.item-head{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-bottom:2px}
+.item-head b{color:var(--pink)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.imgbox{display:flex;gap:14px;align-items:center}
+.imgbox img{width:84px;height:84px;object-fit:cover;border-radius:12px;border:1.5px solid var(--line);background:var(--green-soft)}
+.imgbox .none{width:84px;height:84px;border-radius:12px;background:var(--green-soft);display:grid;place-items:center;font-size:.7rem;color:var(--muted);text-align:center}
+.imgbox input[type=file]{display:none}
+.toggle{display:flex;align-items:center;gap:10px;margin-top:14px;font-weight:600}
+.toggle input{width:auto;transform:scale(1.3)}
+.add{margin-top:18px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 22px;border-radius:999px;font-size:.9rem;z-index:50;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.toast.good{background:var(--green-dark)}.toast.bad{background:#b3261e}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.tabs{flex-direction:row;overflow-x:auto;position:static}.tabs button{white-space:nowrap}.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<!-- ============ ENTRADA ============ -->
+<div id="login">
+  <div class="card">
+    <img class="logo" src="images/logo.svg" alt="">
+    <h1>Panel de la farmacia</h1>
+    <p style="color:var(--muted);font-size:.92rem">Desde aquí puedes cambiar los textos, promociones, productos y horarios de la web sin tocar código.</p>
+    <label for="token">Clave de acceso</label>
+    <input id="token" type="password" placeholder="Pega aquí tu clave (empieza por github_pat_…)" autocomplete="off">
+    <p class="hint">Se guarda solo en este navegador. Si usas un ordenador compartido, pulsa «Salir» al terminar.</p>
+    <div id="loginErr" class="err" hidden></div>
+    <button class="btn" id="btnEntrar" style="margin-top:16px;width:100%">Entrar</button>
+    <details style="margin-top:18px">
+      <summary style="cursor:pointer;font-weight:600;font-size:.88rem;color:var(--pink)">¿Cómo consigo la clave? (solo la primera vez)</summary>
+      <ol class="steps">
+        <li>Inicia sesión en GitHub con la cuenta propietaria de la web.</li>
+        <li>Abre <b>github.com/settings/personal-access-tokens/new</b></li>
+        <li>Nombre: «Panel farmacia». Caducidad: la máxima (1 año).</li>
+        <li><b>Repository access → Only select repositories</b> → elige <b>Farmacia-Rochelambert</b>.</li>
+        <li><b>Permissions → Repository permissions → Contents → Read and write</b>.</li>
+        <li>Pulsa <b>Generate token</b> y copia la clave que aparece (solo se muestra una vez).</li>
+      </ol>
+      <p class="hint">La clave funciona como una contraseña: quien la tenga puede modificar la web. Solo sirve para este repositorio.</p>
+    </details>
+  </div>
+</div>
+
+<!-- ============ PANEL ============ -->
+<div id="app" hidden>
+  <div class="top">
+    <div class="brand"><img src="images/logo.svg" alt="">Panel · Farmacia Rochelambert</div>
+    <span class="status" id="status">Sin cambios</span>
+    <a class="btn line small" href="index.html" target="_blank" style="text-decoration:none">Ver la web ↗</a>
+    <button class="btn" id="btnGuardar">💾 Guardar y publicar</button>
+    <button class="btn danger small" id="btnSalir">Salir</button>
+  </div>
+  <div class="layout">
+    <div class="tabs" id="tabs"></div>
+    <div class="panel" id="panel"></div>
+  </div>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+const OWNER = 'Pepe-sys290', REPO = 'Farmacia-Rochelambert', BRANCH = 'main', FILE = 'contenido.js';
+const API = `https://api.github.com/repos/${OWNER}/${REPO}/contents/`;
+const $ = id => document.getElementById(id);
+let data = null, sha = null, dirty = false, tab = 'aviso';
+const previews = {};   // ruta de imagen -> vista previa local (aún sin publicar)
+
+const getToken = () => { try { return localStorage.getItem('farm_token') || ''; } catch { return ''; } };
+const setToken = t => { try { t ? localStorage.setItem('farm_token', t) : localStorage.removeItem('farm_token'); } catch {} };
+
+/* ---------- GitHub ---------- */
+async function gh(path, opts = {}) {
+  const r = await fetch(API + path, { ...opts, headers: { 'Authorization': 'Bearer ' + getToken(), 'Accept': 'application/vnd.github+json', ...(opts.headers || {}) } });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) { const e = new Error(j.message || r.status); e.status = r.status; throw e; }
+  return j;
+}
+const b64utf8 = s => btoa(String.fromCharCode(...new TextEncoder().encode(s)));
+const fromB64 = b => new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\n/g, '')), c => c.charCodeAt(0)));
+
+async function cargar() {
+  const j = await gh(`${FILE}?ref=${BRANCH}&t=${Date.now()}`);
+  sha = j.sha;
+  const txt = fromB64(j.content);
+  data = JSON.parse(txt.slice(txt.indexOf('{'), txt.lastIndexOf('}') + 1));
+  data.promociones ||= []; data.productos ||= []; data.servicios ||= [];
+  data.nosotras ||= { equipo: [] }; data.nosotras.equipo ||= [];
+}
+
+async function guardar() {
+  $('btnGuardar').disabled = true; estado('Publicando…');
+  try {
+    const body = { message: 'Actualización desde el panel', branch: BRANCH, sha,
+      content: b64utf8('window.CONTENIDO = ' + JSON.stringify(data, null, 2) + ';\n') };
+    const j = await gh(FILE, { method: 'PUT', body: JSON.stringify(body) });
+    sha = j.content.sha; dirty = false;
+    estado('✔ Publicado. La web se actualiza en 1–2 minutos', true);
+    toast('¡Guardado! Los cambios estarán visibles en 1–2 minutos.', 'good');
+  } catch (e) {
+    estado('Error al guardar');
+    toast(e.status === 409 ? 'Alguien más ha cambiado la web. Recarga la página.' : 'No se pudo guardar: ' + e.message, 'bad');
+  } finally { $('btnGuardar').disabled = false; }
+}
+
+/* ---------- Imágenes: se reducen y se suben a images/uploads/ ---------- */
+function reducir(file, max = 1000) {
+  return new Promise((res, rej) => {
+    const img = new Image(), url = URL.createObjectURL(file);
+    img.onload = () => {
+      const k = Math.min(1, max / Math.max(img.width, img.height));
+      const c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url); res(c.toDataURL('image/jpeg', .85));
+    };
+    img.onerror = () => rej(new Error('No se pudo leer la imagen')); img.src = url;
+  });
+}
+async function subirImagen(file) {
+  const dataUrl = await reducir(file);
+  const nombre = 'images/uploads/' + Date.now() + '.jpg';
+  await gh(nombre, { method: 'PUT', body: JSON.stringify({ message: 'Imagen subida desde el panel', branch: BRANCH, content: dataUrl.split(',')[1] }) });
+  previews[nombre] = dataUrl; return nombre;
+}
+
+/* ---------- UI helpers ---------- */
+function estado(t, ok) { const s = $('status'); s.textContent = t; s.className = 'status' + (ok ? ' ok' : ''); }
+function toast(t, cls) { const e = $('toast'); e.textContent = t; e.className = 'toast ' + (cls || ''); e.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => e.hidden = true, 4500); }
+function cambio() { dirty = true; estado('Cambios sin publicar'); }
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const get = p => p.split('.').reduce((o, k) => o?.[k], data);
+function set(p, v) { const ks = p.split('.'), l = ks.pop(); ks.reduce((o, k) => o[k], data)[l] = v; cambio(); }
+
+function campo(path, label, tipo = 'text', hint = '') {
+  const v = esc(get(path));
+  const input = tipo === 'area' ? `<textarea data-p="${path}">${v}</textarea>` : `<input data-p="${path}" value="${v}">`;
+  return `<label>${label}</label>${input}${hint ? `<p class="hint">${hint}</p>` : ''}`;
+}
+function imgCampo(path) {
+  const v = get(path), src = previews[v] || v;
+  return `<label>Foto (opcional)</label><div class="imgbox">
+    ${v ? `<img src="${esc(src)}" alt="">` : `<div class="none">Sin foto</div>`}
+    <div><label class="btn line small" style="display:inline-block;margin:0">📷 ${v ? 'Cambiar' : 'Subir'} foto<input type="file" accept="image/*" data-img="${path}"></label>
+    ${v ? ` <button class="btn danger small" data-quitar="${path}">Quitar</button>` : ''}
+    <p class="hint">Se reduce sola de tamaño.</p></div></div>`;
+}
+
+/* Editor genérico de listas */
+function lista(arr, titulo, campos, nuevo, nombreItem) {
+  return (data[arr] || []).map((it, i) => `
+    <div class="item"><div class="item-head"><b>${titulo} ${i + 1}${it[nombreItem] ? ' · ' + esc(it[nombreItem]) : ''}</b>
+      <span><button class="btn line small" data-mover="${arr}:${i}:-1">↑</button> <button class="btn line small" data-mover="${arr}:${i}:1">↓</button> <button class="btn danger small" data-borrar="${arr}:${i}">Borrar</button></span></div>
+      ${campos(arr, i)}
+    </div>`).join('') + `<button class="btn add" data-nuevo="${arr}">＋ Añadir</button>`;
+}
+const NUEVOS = {
+  promociones: () => ({ titulo: '', texto: '', validez: '', img: '', emoji: '🎁' }),
+  productos: () => ({ cat: '', nombre: '', desc: '', precio: '', img: '', emoji: '💊' }),
+  servicios: () => ({ icono: '✨', titulo: '', texto: '' }),
+  'nosotras.equipo': () => ({ nombre: '', cargo: '' })
+};
+
+/* ---------- Pestañas ---------- */
+const TABS = {
+  aviso: ['📢 Aviso superior', () => `<h2>Aviso superior</h2><p class="sub">Una franja verde arriba del todo. Útil para avisos puntuales: «Cerrado el 12 de octubre», «Campaña de vacunación gripe»…</p>
+    <label class="toggle"><input type="checkbox" id="avisoActivo" ${data.aviso?.activo ? 'checked' : ''}> Mostrar el aviso en la web</label>
+    ${campo('aviso.texto', 'Texto del aviso')}${campo('aviso.enlace', 'Enlace (opcional)', 'text', 'Si quieres que al pulsar lleve a algún sitio. Ej: #promociones')}`],
+  promociones: ['🎁 Promociones', () => `<h2>Promociones</h2><p class="sub">Aparecen en una sección propia al principio de la web. Si no hay ninguna, la sección no se muestra. Borra las que hayan caducado.</p>` +
+    lista('promociones', 'Promoción', (a, i) => campo(`${a}.${i}.titulo`, 'Título (ej: 2x1 en protección solar)') + campo(`${a}.${i}.texto`, 'Descripción', 'area') +
+      campo(`${a}.${i}.validez`, 'Validez (opcional)', 'text', 'Ej: Hasta el 31 de julio') + imgCampo(`${a}.${i}.img`) + campo(`${a}.${i}.emoji`, 'Icono si no hay foto', 'text', 'Un emoji, ej: 🎁 ☀️ 💊'), null, 'titulo')],
+  productos: ['⭐ Productos del mes', () => `<h2>Productos destacados del mes</h2><p class="sub">Si borras todos, la sección desaparece de la web.</p>` +
+    lista('productos', 'Producto', (a, i) => `<div class="row"><div>${campo(`${a}.${i}.nombre`, 'Nombre')}</div><div>${campo(`${a}.${i}.cat`, 'Categoría (ej: Solar, Capilar)')}</div></div>` +
+      campo(`${a}.${i}.desc`, 'Descripción breve', 'area') + `<div class="row"><div>${campo(`${a}.${i}.precio`, 'Precio (opcional)', 'text', 'Ej: 12,95 €')}</div><div>${campo(`${a}.${i}.emoji`, 'Icono si no hay foto')}</div></div>` + imgCampo(`${a}.${i}.img`), null, 'nombre')],
+  servicios: ['🩺 Servicios', () => `<h2>Servicios</h2><p class="sub">Los servicios que ofrece la farmacia.</p>` +
+    lista('servicios', 'Servicio', (a, i) => `<div class="row"><div>${campo(`${a}.${i}.titulo`, 'Nombre')}</div><div>${campo(`${a}.${i}.icono`, 'Icono (emoji)')}</div></div>` + campo(`${a}.${i}.texto`, 'Descripción', 'area'), null, 'titulo')],
+  horario: ['🕘 Horario', () => {
+    const t = (k, n) => `<div class="item"><b style="color:var(--pink)">${n}</b><div class="row"><div>${campo(`horario.${k}.semana`, 'Lunes a viernes')}</div><div>${campo(`horario.${k}.sabado`, 'Sábado')}</div></div></div>`;
+    return `<h2>Horario</h2><p class="sub">Escribe los tramos con este formato: <b>9:00-14:00, 17:00-20:00</b> (separados por coma). Déjalo vacío o escribe «Cerrado» si no se abre ese día. El «Abierto ahora» de la web se calcula con estos datos.</p>` +
+      t('invierno', '❄️ Invierno (de octubre a mayo)') + t('verano', '☀️ Verano (junio, julio y septiembre)') + t('agosto', '🏖️ Agosto') +
+      `<div class="item">${campo('horario.domingo', 'Domingo')}${campo('horario.nota', 'Nota que se muestra bajo el horario de verano', 'area')}</div>`;
+  }],
+  textos: ['✏️ Textos y contacto', () => `<h2>Textos y contacto</h2><p class="sub">Portada, teléfono y dirección.</p>
+    ${campo('portada.eslogan', 'Eslogan principal', 'text', 'Rodea con asteriscos las palabras que quieras en verde. Ej: Somos una farmacia *real* para gente *real*')}
+    ${campo('portada.frase', 'Frase manuscrita')}${campo('portada.texto', 'Texto de la portada', 'area')}
+    <div class="item"><b style="color:var(--pink)">Contacto</b>
+    ${campo('contacto.telefono', 'Teléfono')}${campo('contacto.whatsapp', 'WhatsApp', 'text', 'Cuando lo pongas aparecerá un botón verde de WhatsApp en la web. Déjalo vacío para ocultarlo.')}
+    ${campo('contacto.direccion', 'Dirección (texto que se ve)')}${campo('contacto.mapaBusqueda', 'Dirección para el mapa')}${campo('contacto.mapaEnlace', 'Enlace de Google Maps (botón)')}</div>`],
+  equipo: ['👩‍⚕️ Nosotras', () => `<h2>Quiénes somos</h2><p class="sub">Texto y equipo de la farmacia.</p>
+    ${campo('nosotras.titulo', 'Título')}${campo('nosotras.texto', 'Texto', 'area')}
+    <h2 style="margin-top:22px;font-size:1.1rem">Equipo</h2>` +
+    lista('nosotras.equipo', 'Persona', (a, i) => `<div class="row"><div>${campo(`${a}.${i}.nombre`, 'Nombre')}</div><div>${campo(`${a}.${i}.cargo`, 'Cargo')}</div></div>`, null, 'nombre')]
+};
+
+function pintar() {
+  $('tabs').innerHTML = Object.entries(TABS).map(([k, [n]]) => `<button data-tab="${k}" class="${k === tab ? 'on' : ''}">${n}</button>`).join('');
+  $('panel').innerHTML = TABS[tab][1]();
+}
+
+/* Eventos (delegación) */
+document.addEventListener('input', e => {
+  if (e.target.dataset.p) set(e.target.dataset.p, e.target.value);
+  if (e.target.id === 'avisoActivo') {}
+});
+document.addEventListener('change', async e => {
+  if (e.target.id === 'avisoActivo') { data.aviso.activo = e.target.checked; cambio(); }
+  if (e.target.dataset.img && e.target.files[0]) {
+    const label = e.target.parentElement; label.style.opacity = .5; toast('Subiendo foto…');
+    try { set(e.target.dataset.img, await subirImagen(e.target.files[0])); pintar(); toast('Foto subida. Recuerda pulsar «Guardar y publicar».', 'good'); }
+    catch (err) { toast('No se pudo subir la foto: ' + err.message, 'bad'); label.style.opacity = 1; }
+  }
+});
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const d = b.dataset;
+  const arr = p => p.split('.').reduce((o, k) => o[k], data);
+  if (d.tab) { tab = d.tab; pintar(); }
+  if (d.nuevo) { arr(d.nuevo).push(NUEVOS[d.nuevo]()); cambio(); pintar(); }
+  if (d.borrar) { const [a, i] = d.borrar.split(':'); if (confirm('¿Seguro que quieres borrarlo?')) { arr(a).splice(+i, 1); cambio(); pintar(); } }
+  if (d.mover) { const [a, i, s] = d.mover.split(':'), l = arr(a), j = +i + +s; if (j >= 0 && j < l.length) { [l[i], l[j]] = [l[j], l[i]]; cambio(); pintar(); } }
+  if (d.quitar) { set(d.quitar, ''); pintar(); }
+});
+
+/* Entrada / salida */
+async function entrar() {
+  const t = $('token').value.trim() || getToken();
+  if (!t) return;
+  setToken(t); $('btnEntrar').disabled = true; $('loginErr').hidden = true;
+  try { await cargar(); $('login').hidden = true; $('app').hidden = false; pintar(); }
+  catch (e) {
+    setToken(''); $('loginErr').hidden = false;
+    $('loginErr').textContent = e.status === 401 || e.status === 403 || e.status === 404 ? 'La clave no es válida o no tiene permiso sobre este repositorio.' : 'No se pudo conectar: ' + e.message;
+  } finally { $('btnEntrar').disabled = false; }
+}
+$('btnEntrar').onclick = entrar;
+$('token').addEventListener('keydown', e => e.key === 'Enter' && entrar());
+$('btnGuardar').onclick = guardar;
+$('btnSalir').onclick = () => { if (!dirty || confirm('Hay cambios sin publicar. ¿Salir igualmente?')) { setToken(''); location.reload(); } };
+window.addEventListener('beforeunload', e => { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
+if (getToken()) entrar();
+</script>
+</body>
+</html>
