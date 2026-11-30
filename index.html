@@ -49,7 +49,11 @@
       </div>
     </div>
     <div class="hero-img">
-      <img src="images/equipo.webp" alt="El equipo de Farmacia Rochelambert con sus batas rosas">
+      <div class="carousel" id="carousel" aria-roledescription="carrusel">
+        <img class="on" src="images/equipo.webp" alt="El equipo de Farmacia Rochelambert con sus batas rosas">
+        <img src="images/equipo2.webp" alt="El equipo de Farmacia Rochelambert en la farmacia" style="object-position:center 22%" loading="lazy">
+        <div class="dots" id="dots"></div>
+      </div>
       <div class="badge"><strong>+40</strong><span>años cuidando<br>de nuestro barrio</span></div>
     </div>
   </div>
@@ -142,7 +146,9 @@
 
 <a href="#" id="wa" class="wa" target="_blank" rel="noopener" hidden aria-label="Escríbenos por WhatsApp">💬 WhatsApp</a>
 
-<script src="contenido.js"></script>
-<script src="app.js?v=3"></script>
+<script>
+/* contenido.js se pide siempre "fresco" para ver al momento lo que se guarda en el panel */
+document.write('<script src="contenido.js?t=' + Date.now() + '"><\/script><script src="app.js?v=4"><\/script>');
+</script>
 </body>
 </html>

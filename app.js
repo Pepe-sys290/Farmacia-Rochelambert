@@ -112,3 +112,23 @@ $('openNow').className = 'open ' + (abierto ? 'yes' : 'no');
 
 $('year').textContent = now.getFullYear();
 document.querySelectorAll('#menu a').forEach(a => a.addEventListener('click', () => $('menu').classList.remove('open')));
+
+/* ===== Carrusel de la portada ===== */
+(function () {
+  const slides = [...document.querySelectorAll('#carousel img')];
+  const dots = $('dots');
+  if (slides.length < 2) return;
+  let i = 0, timer;
+  dots.innerHTML = slides.map((_, k) => `<button type="button" aria-label="Foto ${k + 1}"></button>`).join('');
+  const botones = [...dots.children];
+  function mostrar(n) {
+    i = (n + slides.length) % slides.length;
+    slides.forEach((s, k) => s.classList.toggle('on', k === i));
+    botones.forEach((b, k) => b.classList.toggle('on', k === i));
+  }
+  function arrancar() { clearInterval(timer); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(() => mostrar(i + 1), 5000); }
+  botones.forEach((b, k) => b.addEventListener('click', () => { mostrar(k); arrancar(); }));
+  $('carousel').addEventListener('mouseenter', () => clearInterval(timer));
+  $('carousel').addEventListener('mouseleave', arrancar);
+  mostrar(0); arrancar();
+})();
