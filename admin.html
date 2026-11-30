@@ -136,6 +136,7 @@ async function cargar() {
   const txt = fromB64(j.content);
   data = JSON.parse(txt.slice(txt.indexOf('{'), txt.lastIndexOf('}') + 1));
   data.promociones ||= []; data.productos ||= []; data.servicios ||= [];
+  data.carrusel ||= [{ img: 'images/equipo.webp', alt: 'El equipo de Farmacia Rochelambert', pos: 'centro' }];
   data.nosotras ||= { equipo: [] }; data.nosotras.equipo ||= [];
 }
 
@@ -204,7 +205,13 @@ function lista(arr, titulo, campos, nuevo, nombreItem) {
       ${campos(arr, i)}
     </div>`).join('') + `<button class="btn add" data-nuevo="${arr}">＋ Añadir</button>`;
 }
+function posCampo(path) {
+  const v = get(path) || 'centro';
+  return `<label>¿Qué parte de la foto se ve mejor?</label><select data-p="${path}">${[['arriba', 'La parte de arriba (caras en fotos verticales)'], ['centro', 'El centro'], ['abajo', 'La parte de abajo']].map(([k, n]) => `<option value="${k}" ${k === v ? 'selected' : ''}>${n}</option>`).join('')}</select>
+    <p class="hint">La foto se muestra en formato cuadrado y se recorta un poco. Si una cara queda cortada, prueba otra opción.</p>`;
+}
 const NUEVOS = {
+  carrusel: () => ({ img: '', alt: '', pos: 'centro' }),
   promociones: () => ({ titulo: '', texto: '', validez: '', img: '', emoji: '🎁' }),
   productos: () => ({ cat: '', nombre: '', desc: '', precio: '', img: '', emoji: '💊' }),
   servicios: () => ({ icono: '✨', titulo: '', texto: '' }),
@@ -216,6 +223,8 @@ const TABS = {
   aviso: ['📢 Aviso superior', () => `<h2>Aviso superior</h2><p class="sub">Una franja verde arriba del todo. Útil para avisos puntuales: «Cerrado el 12 de octubre», «Campaña de vacunación gripe»…</p>
     <label class="toggle"><input type="checkbox" id="avisoActivo" ${data.aviso?.activo ? 'checked' : ''}> Mostrar el aviso en la web</label>
     ${campo('aviso.texto', 'Texto del aviso')}${campo('aviso.enlace', 'Enlace (opcional)', 'text', 'Si quieres que al pulsar lleve a algún sitio. Ej: #promociones')}`],
+  carrusel: ['🖼️ Fotos de portada', () => `<h2>Fotos de portada</h2><p class="sub">Las fotos que van rotando arriba en la portada de la web, cada 5 segundos. Con una sola foto no rota; lo ideal son entre 2 y 5. La primera es la que se ve al entrar.</p>` +
+    lista('carrusel', 'Foto', (a, i) => imgCampo(`${a}.${i}.img`).replace('Foto (opcional)', 'Foto') + campo(`${a}.${i}.alt`, 'Descripción de la foto', 'text', 'Para personas con discapacidad visual. Ej: El equipo de la farmacia en el mostrador') + posCampo(`${a}.${i}.pos`), null, 'alt')],
   promociones: ['🎁 Promociones', () => `<h2>Promociones</h2><p class="sub">Aparecen en una sección propia al principio de la web. Si no hay ninguna, la sección no se muestra. Borra las que hayan caducado.</p>` +
     lista('promociones', 'Promoción', (a, i) => campo(`${a}.${i}.titulo`, 'Título (ej: 2x1 en protección solar)') + campo(`${a}.${i}.texto`, 'Descripción', 'area') +
       campo(`${a}.${i}.validez`, 'Validez (opcional)', 'text', 'Ej: Hasta el 31 de julio') + imgCampo(`${a}.${i}.img`) + campo(`${a}.${i}.emoji`, 'Icono si no hay foto', 'text', 'Un emoji, ej: 🎁 ☀️ 💊'), null, 'titulo')],

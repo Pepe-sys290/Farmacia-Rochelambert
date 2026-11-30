@@ -113,11 +113,19 @@ $('openNow').className = 'open ' + (abierto ? 'yes' : 'no');
 $('year').textContent = now.getFullYear();
 document.querySelectorAll('#menu a').forEach(a => a.addEventListener('click', () => $('menu').classList.remove('open')));
 
-/* ===== Carrusel de la portada ===== */
+/* ===== Carrusel de la portada (fotos editables desde el panel) ===== */
 (function () {
-  const slides = [...document.querySelectorAll('#carousel img')];
-  const dots = $('dots');
-  if (slides.length < 2) return;
+  const POS = { arriba: 'center 18%', centro: 'center', abajo: 'center 85%' };
+  const fotos = (C.carrusel && C.carrusel.length ? C.carrusel : [{ img: 'images/equipo.webp', alt: 'El equipo de Farmacia Rochelambert', pos: 'centro' }]).filter(f => f.img);
+  const cont = $('carousel'), dots = $('dots');
+  fotos.forEach((f, k) => {
+    const im = document.createElement('img');
+    im.src = f.img; im.alt = f.alt || 'Farmacia Rochelambert';
+    im.style.objectPosition = POS[f.pos] || POS.centro;
+    cont.insertBefore(im, dots);
+  });
+  const slides = [...cont.querySelectorAll('img')];
+  if (slides.length < 2) { slides[0] && slides[0].classList.add('on'); dots.hidden = true; return; }
   let i = 0, timer;
   dots.innerHTML = slides.map((_, k) => `<button type="button" aria-label="Foto ${k + 1}"></button>`).join('');
   const botones = [...dots.children];
@@ -128,7 +136,7 @@ document.querySelectorAll('#menu a').forEach(a => a.addEventListener('click', ()
   }
   function arrancar() { clearInterval(timer); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(() => mostrar(i + 1), 5000); }
   botones.forEach((b, k) => b.addEventListener('click', () => { mostrar(k); arrancar(); }));
-  $('carousel').addEventListener('mouseenter', () => clearInterval(timer));
-  $('carousel').addEventListener('mouseleave', arrancar);
+  cont.addEventListener('mouseenter', () => clearInterval(timer));
+  cont.addEventListener('mouseleave', arrancar);
   mostrar(0); arrancar();
 })();

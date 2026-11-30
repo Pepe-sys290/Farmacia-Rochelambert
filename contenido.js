@@ -9,6 +9,10 @@ window.CONTENIDO = {
     "frase": "Cuidamos de tu salud",
     "texto": "Un equipo cercano que te conoce por tu nombre. Salud, belleza y bienestar con el trato de siempre y el consejo profesional que necesitas."
   },
+  "carrusel": [
+    { "img": "images/equipo.webp", "alt": "El equipo de Farmacia Rochelambert con sus batas rosas", "pos": "centro" },
+    { "img": "images/equipo2.webp", "alt": "El equipo de Farmacia Rochelambert en la farmacia", "pos": "arriba" }
+  ],
   "contacto": {
     "telefono": "954 63 09 91",
     "whatsapp": "611 463 341",
